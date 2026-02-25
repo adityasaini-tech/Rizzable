@@ -1,0 +1,1005 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rizzable — Your AI Dating Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --dark: #0d0d12;
+  --border: rgba(255,255,255,0.1);
+  --border-subtle: rgba(255,255,255,0.07);
+  --text: #ffffff;
+  --muted: rgba(255,255,255,0.55);
+  --font: 'Inter', -apple-system, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--dark);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ══════════════════════════════════════════════
+   FULL-BLEED ANIMATED MESH GRADIENT
+   Lovable-style: deep blue/purple top-left,
+   hot pink/magenta bottom-right, all blending
+══════════════════════════════════════════════ */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px 80px;
+}
+.hero-section {
+  background: #0a0a14;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Moving blobs */
+.blob {
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.7;
+  will-change: transform;
+  z-index: 0;
+}
+
+.blob1 {
+  background: #1e1280;
+  top: -300px;
+  left: -300px;
+  animation: move1 14s ease-in-out infinite alternate;
+}
+
+.blob2 {
+  background: #e8006a;
+  bottom: -300px;
+  right: -300px;
+  animation: move2 18s ease-in-out infinite alternate;
+}
+
+.blob3 {
+  background: #9010aa;
+  top: 20%;
+  left: 30%;
+  animation: move3 22s ease-in-out infinite alternate;
+}
+
+@keyframes move1 {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(400px, 250px); }
+}
+
+@keyframes move2 {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(-350px, -250px); }
+}
+
+@keyframes move3 {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(250px, -400px); }
+}
+
+/* The mesh gradient is built from multiple animated pseudo-elements */
+
+
+
+
+/* Top dark fade — exactly like Lovable */
+.hero-top-fade {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 160px;
+  background: linear-gradient(to bottom, #0d0d12 0%, rgba(13,13,18,0) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Noise texture for depth */
+.hero-noise {
+  position: absolute;
+  inset: 0; z-index: 2;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px;
+  pointer-events: none;
+}
+
+/* Hero text sits here, z-index above gradient */
+.hero-content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding-top: 60px;
+}
+
+/* ══════════════════════════════════════════════
+   NAV
+══════════════════════════════════════════════ */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0; z-index: 999;
+  height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px;
+  background: rgba(13,13,18,0.7);
+  backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid rgba(255,255,255,0.055);
+  transition: background 0.3s;
+}
+
+.nav-logo {
+  display: flex; align-items: center; gap: 9px;
+  text-decoration: none; color: white;
+  font-size: 17px; font-weight: 700; letter-spacing: -0.3px;
+}
+.nav-logo-icon {
+  width: 28px; height: 28px; border-radius: 7px;
+  background: linear-gradient(135deg, #ff3a6e, #bd18d8);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+}
+
+.nav-links { display: flex; gap: 26px; list-style: none; }
+.nav-links a {
+  color: rgba(255,255,255,0.55); text-decoration: none;
+  font-size: 13.5px; font-weight: 400; transition: color 0.15s;
+}
+.nav-links a:hover { color: white; }
+
+.nav-actions { display: flex; gap: 8px; }
+
+.btn-login {
+  padding: 6px 16px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 8px; color: rgba(255,255,255,0.8);
+  font: 13px/1 var(--font); font-weight: 500;
+  cursor: pointer; transition: all 0.15s;
+}
+.btn-login:hover { background: rgba(255,255,255,0.07); color: white; }
+
+.btn-start {
+  padding: 6px 16px; background: white; border: none;
+  border-radius: 8px; color: #0d0d12;
+  font: 13px/1 var(--font); font-weight: 600;
+  cursor: pointer; transition: all 0.15s;
+}
+.btn-start:hover { background: #ddd; transform: translateY(-1px); }
+
+/* ══════════════════════════════════════════════
+   HERO TEXT + PROMPT
+══════════════════════════════════════════════ */
+.hero-title {
+  font-size: clamp(46px, 8vw, 92px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -3px;
+  color: white;
+  margin-bottom: 16px;
+  text-shadow: 0 4px 40px rgba(0,0,0,0.25);
+}
+
+.hero-sub {
+  font-size: clamp(15px, 1.6vw, 17px);
+  color: rgba(255,255,255,0.68);
+  font-weight: 400;
+  margin-bottom: 44px;
+  line-height: 1.55;
+  letter-spacing: 0.1px;
+}
+
+/* ── Prompt box — Lovable style ── */
+.prompt-box {
+  background: rgba(18, 16, 26, 0.85);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 18px;
+  padding: 18px 18px 13px;
+  backdrop-filter: blur(40px);
+  box-shadow:
+    0 8px 50px rgba(0,0,0,0.5),
+    0 1px 0 rgba(255,255,255,0.06) inset;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  max-width: 680px;
+  margin: 0 auto;
+}
+.prompt-box:focus-within {
+  border-color: rgba(255,255,255,0.2);
+  box-shadow: 0 8px 50px rgba(0,0,0,0.55), 0 0 0 3px rgba(255,255,255,0.035);
+}
+
+.prompt-ta {
+  width: 100%; background: transparent; border: none; outline: none;
+  color: white; font: 15px/1.6 var(--font);
+  resize: none; min-height: 70px;
+  caret-color: rgba(255,255,255,0.9);
+}
+.prompt-ta::placeholder { color: rgba(255,255,255,0.28); }
+
+.prompt-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 10px; padding-top: 11px;
+  border-top: 1px solid rgba(255,255,255,0.065);
+}
+.prompt-left { display: flex; gap: 4px; }
+
+.pib {
+  width: 30px; height: 30px; background: transparent; border: none;
+  border-radius: 7px; color: rgba(255,255,255,0.32); font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.15s;
+}
+.pib:hover { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.65); }
+
+.prompt-right { display: flex; align-items: center; gap: 8px; }
+
+.plan-btn {
+  background: transparent; border: none;
+  color: rgba(255,255,255,0.38); font: 13px var(--font);
+  cursor: pointer; transition: color 0.15s; padding: 4px 6px;
+}
+.plan-btn:hover { color: rgba(255,255,255,0.65); }
+
+.send-btn {
+  width: 32px; height: 32px;
+  background: rgba(255,255,255,0.82); border: none; border-radius: 50%;
+  color: #0d0d12; font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.18s; font-weight: 700;
+}
+.send-btn:hover { background: white; transform: scale(1.08); }
+
+/* Chips */
+.chips {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 8px; margin-top: 18px;
+}
+.chip {
+  padding: 7px 14px;
+  background: rgba(0,0,0,0.22);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 100px;
+  font: 12.5px var(--font); color: rgba(255,255,255,0.6);
+  cursor: pointer; transition: all 0.18s;
+  backdrop-filter: blur(12px);
+}
+.chip:hover {
+  background: rgba(255,255,255,0.11);
+  border-color: rgba(255,255,255,0.26); color: white;
+  transform: translateY(-1px);
+}
+
+/* ══════════════════════════════════════════════
+   BELOW-HERO SECTIONS (dark bg)
+══════════════════════════════════════════════ */
+.dark-section {
+  background: var(--dark);
+  position: relative; z-index: 10;
+}
+
+/* Logos bar */
+.logos-bar {
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 44px 40px;
+  text-align: center;
+}
+.logos-label {
+  font-size: 11px; font-weight: 500; letter-spacing: 1.8px;
+  text-transform: uppercase; color: rgba(255,255,255,0.25);
+  margin-bottom: 24px;
+}
+.logos-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 48px; flex-wrap: wrap;
+}
+.brand { font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.22); letter-spacing: -0.2px; }
+
+/* ── Meet Rizzable ── */
+.meet-section {
+  padding: 80px 48px 90px;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.meet-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;
+}
+
+.meet-title { font-size: 34px; font-weight: 700; letter-spacing: -1px; margin-bottom: 32px; }
+
+/* App window mockup */
+.app-window {
+  border-radius: 18px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.025);
+}
+.app-win-bar {
+  height: 36px;
+  background: rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex; align-items: center; padding: 0 12px; gap: 6px;
+}
+.wd { width: 10px; height: 10px; border-radius: 50%; }
+.wd.r { background: rgba(255,95,87,0.55); }
+.wd.y { background: rgba(255,189,46,0.55); }
+.wd.g { background: rgba(39,201,63,0.55); }
+
+.app-win-hero {
+  height: 160px;
+  background: linear-gradient(135deg, #ff2d6b 0%, #be10d8 45%, #2a14b0 100%);
+  position: relative; overflow: hidden;
+}
+.app-win-hero-label {
+  position: absolute; bottom: 14px; left: 14px;
+  font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.55);
+}
+
+.app-win-body { padding: 14px; display: flex; flex-direction: column; gap: 2px; }
+.app-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.app-row:last-child { border-bottom: none; }
+.app-av { width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; }
+.av1 { background: linear-gradient(135deg, #ff2d6b, #be10d8); }
+.av2 { background: linear-gradient(135deg, #1e54d8, #8018c0); }
+.av3 { background: linear-gradient(135deg, #ff6818, #ff2d6b); }
+.app-lines { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.app-line { height: 6px; background: rgba(255,255,255,0.09); border-radius: 3px; }
+.app-badge {
+  font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); flex-shrink: 0;
+}
+.app-badge.hot { color: #ff2d6b; }
+
+/* Steps right side */
+.steps-col { display: flex; flex-direction: column; gap: 36px; }
+.step-item { cursor: default; }
+.step-item h3 {
+  font-size: 22px; font-weight: 700; letter-spacing: -0.4px;
+  margin-bottom: 7px; color: white; transition: color 0.3s;
+}
+.step-item p { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.65; }
+.step-item.dim h3 { color: rgba(255,255,255,0.28); }
+.step-item.dim p { color: rgba(255,255,255,0.18); }
+
+/* ── Features Grid ── */
+.features-wrap {
+  padding: 0 48px 90px;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.sec-title {
+  font-size: clamp(30px, 3.5vw, 50px); font-weight: 700;
+  letter-spacing: -1.5px; margin-bottom: 40px; line-height: 1.1;
+}
+.sec-title em {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic; font-weight: 400;
+  color: rgba(255,255,255,0.35);
+}
+
+.feat-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+}
+
+.feat-card {
+  background: rgba(255,255,255,0.028);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px; padding: 26px;
+  transition: all 0.22s; cursor: default;
+}
+.feat-card:hover {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.12);
+  transform: translateY(-3px);
+}
+.feat-icon { font-size: 24px; margin-bottom: 14px; display: block; }
+.feat-card h3 { font-size: 16px; font-weight: 600; letter-spacing: -0.2px; margin-bottom: 7px; }
+.feat-card p { font-size: 13px; color: rgba(255,255,255,0.42); line-height: 1.65; }
+
+/* Score bars in card */
+.feat-bars { margin-top: 16px; display: flex; flex-direction: column; gap: 7px; }
+.fbar-row { display: flex; align-items: center; gap: 8px; }
+.fbar-lbl { font-size: 10.5px; color: rgba(255,255,255,0.3); width: 68px; flex-shrink: 0; }
+.fbar-track { flex: 1; height: 4px; background: rgba(255,255,255,0.07); border-radius: 2px; overflow: hidden; }
+.fbar-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, #ff2d6b, #be10d8); transition: width 1.6s cubic-bezier(0.34,1.1,0.64,1); }
+.fbar-val { font-size: 10.5px; font-weight: 700; color: rgba(255,255,255,0.35); width: 22px; text-align: right; }
+
+/* Photos in card */
+.feat-photos { display: flex; gap: 7px; margin-top: 16px; }
+.feat-photo { flex: 1; aspect-ratio: 2/3; border-radius: 9px; position: relative; overflow: hidden; }
+.fp1 { background: linear-gradient(150deg, #ff2d6b, #be10d8); }
+.fp2 { background: linear-gradient(150deg, #1e54d8, #8018c0); }
+.fp3 { background: linear-gradient(150deg, #ff6818, #ff2d6b); }
+.feat-photo-lbl {
+  position: absolute; bottom: 4px; left: 4px;
+  background: rgba(0,0,0,0.55); border-radius: 4px;
+  padding: 2px 5px; font-size: 9.5px; font-weight: 700;
+  color: rgba(255,255,255,0.75);
+}
+
+/* Messages in card */
+.feat-msgs { margin-top: 14px; display: flex; flex-direction: column; gap: 7px; }
+.fmsg { padding: 9px 12px; border-radius: 11px; font-size: 12px; line-height: 1.5; }
+.fmsg.in  { background: rgba(255,255,255,0.07); border-radius: 11px 11px 11px 3px; color: rgba(255,255,255,0.65); margin-right: 16%; }
+.fmsg.out { background: rgba(255,45,107,0.14); border: 1px solid rgba(255,45,107,0.12); border-radius: 11px 11px 3px 11px; color: rgba(255,255,255,0.72); margin-left: 16%; }
+.fmsg-tag { font-size: 9px; font-weight: 700; color: rgba(255,45,107,0.65); letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 3px; }
+
+/* ══════════════════════════════════════════════
+   BOTTOM CTA WITH GRADIENT (like Lovable footer gradient)
+══════════════════════════════════════════════ */
+.cta-section {
+  position: relative; overflow: hidden;
+  min-height: 62vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 80px 24px; text-align: center;
+}
+
+/* Make CTA background dark */
+.cta-section {
+  background: #0a0a14;
+  position: relative;
+  overflow: hidden;
+}
+
+/* CTA moving blobs */
+.cta-blob {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.75;
+  will-change: transform;
+  z-index: 0;
+}
+
+.blob-a {
+  background: #2a1685;
+  top: -200px;
+  left: -200px;
+  animation: ctaMove1 14s ease-in-out infinite alternate;
+}
+
+.blob-b {
+  background: #e8006a;
+  bottom: -200px;
+  right: -200px;
+  animation: ctaMove2 18s ease-in-out infinite alternate;
+}
+
+.blob-c {
+  background: #8c10a8;
+  top: 40%;
+  left: 35%;
+  animation: ctaMove3 22s ease-in-out infinite alternate;
+}
+
+@keyframes ctaMove1 {
+  from { transform: translate(0,0); }
+  to   { transform: translate(300px,200px); }
+}
+
+@keyframes ctaMove2 {
+  from { transform: translate(0,0); }
+  to   { transform: translate(-250px,-200px); }
+}
+
+@keyframes ctaMove3 {
+  from { transform: translate(0,0); }
+  to   { transform: translate(200px,-300px); }
+}
+.cta-top-fade {
+  position: absolute; top: 0; left: 0; right: 0; height: 100px; z-index: 1;
+  background: linear-gradient(to bottom, var(--dark) 0%, transparent 100%);
+  pointer-events: none;
+}
+.cta-noise {
+  position: absolute; inset: 0; z-index: 2; opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px; pointer-events: none;
+}
+.cta-inner {
+  position: relative; z-index: 5;
+  width: 100%; max-width: 680px;
+}
+.cta-label {
+  font-size: 13px; color: rgba(255,255,255,0.48); margin-bottom: 10px;
+}
+.cta-title {
+  font-size: clamp(38px, 6vw, 72px); font-weight: 800;
+  letter-spacing: -2.5px; line-height: 1.04;
+  color: white; margin-bottom: 44px;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.25);
+}
+
+/* ══════════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════════ */
+.footer-wrap {
+  background: var(--dark);
+  padding: 0 28px 28px;
+  position: relative; z-index: 10;
+}
+.footer-box {
+  max-width: 1160px; margin: 0 auto;
+  background: rgba(255,255,255,0.022);
+  border: 1px solid rgba(255,255,255,0.065);
+  border-radius: 18px;
+  padding: 48px 52px 36px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 170px repeat(4, 1fr); gap: 28px;
+  margin-bottom: 40px;
+}
+.footer-logo { margin-bottom: 0; }
+.fc h5 {
+  font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.28);
+  letter-spacing: 0.4px; margin-bottom: 14px;
+}
+.fc ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.fc a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 13px; transition: color 0.15s; }
+.fc a:hover { color: rgba(255,255,255,0.8); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.055); padding-top: 22px;
+  display: flex; justify-content: space-between;
+}
+.footer-bottom span { font-size: 12px; color: rgba(255,255,255,0.22); }
+
+/* ══════════════════════════════════════════════
+   TICKER
+══════════════════════════════════════════════ */
+.ticker-wrap {
+  overflow: hidden;
+  border-top: 1px solid rgba(255,255,255,0.055);
+  border-bottom: 1px solid rgba(255,255,255,0.055);
+  padding: 14px 0;
+  background: var(--dark);
+  position: relative; z-index: 10;
+}
+.ticker-inner {
+  display: flex; width: max-content;
+  animation: tkr 28s linear infinite;
+}
+.ti {
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 22px; font-size: 11.5px; font-weight: 500;
+  letter-spacing: 1.8px; text-transform: uppercase;
+  color: rgba(255,255,255,0.22); white-space: nowrap;
+}
+.ti-dot { color: rgba(255,45,107,0.45); font-size: 14px; }
+@keyframes tkr { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ══════════════════════════════════════════════
+   REVEAL
+══════════════════════════════════════════════ */
+.rv {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.rv.on { opacity: 1; transform: none; }
+.rv.d1 { transition-delay: 0.1s; }
+.rv.d2 { transition-delay: 0.2s; }
+.rv.d3 { transition-delay: 0.3s; }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">💘</div>
+    Rizzable
+  </a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#">Pricing</a></li>
+    <li><a href="#">Community</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-login">Log in</button>
+    <button class="btn-start">Get started</button>
+  </div>
+</nav>
+
+<!-- ═══ HERO — FULL BLEED ANIMATED GRADIENT ═══ -->
+<section class="hero-section">
+
+	<div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+
+  <div class="hero-top-fade"></div>
+  <div class="hero-noise"></div>
+
+  <div class="hero-content">
+    <h1 class="hero-title">Upgrade your dating profile</h1>
+    <p class="hero-sub">
+      AI that rates your photos, rewrites your bio, coaches every message,<br>
+      and tells you exactly how to get more matches.
+    </p>
+
+    <div class="prompt-box" id="heroBox">
+      <textarea
+        class="prompt-ta"
+        id="heroTA"
+        placeholder="Ask Rizzable to rate your photos, rewrite your bio..."
+        rows="3"
+      ></textarea>
+      <div class="prompt-bar">
+        <div class="prompt-left">
+          <button class="pib" title="Upload photo">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </button>
+          <button class="pib" title="Attach">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+        </div>
+        <div class="prompt-right">
+          <button class="plan-btn">Plan</button>
+          <button class="pib" title="Voice">
+            <svg width="11" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+          </button>
+          <button class="send-btn" id="sendBtn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="chips">
+      <div class="chip" data-t="Rate my dating profile photos and rank them best to worst.">📸 Rate my photos</div>
+      <div class="chip" data-t="Rewrite my bio to be more magnetic and authentic.">✍️ Rewrite my bio</div>
+      <div class="chip" data-t="Help me write the perfect opening message for my Hinge match.">💬 Write my opener</div>
+      <div class="chip" data-t="Rate my appearance out of 10 with specific improvement tips.">😍 Rate my looks</div>
+      <div class="chip" data-t="Give me photo shoot ideas to improve my dating profile gallery.">📷 Photo shoot ideas</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TICKER ═══ -->
+<div class="ticker-wrap dark-section">
+  <div class="ticker-inner">
+    <span class="ti">Photo Rating <span class="ti-dot">✦</span></span>
+    <span class="ti">Bio Writing <span class="ti-dot">✦</span></span>
+    <span class="ti">Looks Score <span class="ti-dot">✦</span></span>
+    <span class="ti">Message Coach <span class="ti-dot">✦</span></span>
+    <span class="ti">Photo Order <span class="ti-dot">✦</span></span>
+    <span class="ti">Shoot Ideas <span class="ti-dot">✦</span></span>
+    <span class="ti">Hinge · Tinder · Bumble <span class="ti-dot">✦</span></span>
+    <span class="ti">Profile Boost <span class="ti-dot">✦</span></span>
+    <span class="ti">Photo Rating <span class="ti-dot">✦</span></span>
+    <span class="ti">Bio Writing <span class="ti-dot">✦</span></span>
+    <span class="ti">Looks Score <span class="ti-dot">✦</span></span>
+    <span class="ti">Message Coach <span class="ti-dot">✦</span></span>
+    <span class="ti">Photo Order <span class="ti-dot">✦</span></span>
+    <span class="ti">Shoot Ideas <span class="ti-dot">✦</span></span>
+    <span class="ti">Hinge · Tinder · Bumble <span class="ti-dot">✦</span></span>
+    <span class="ti">Profile Boost <span class="ti-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- ═══ LOGOS ═══ -->
+<div class="dark-section">
+  <div class="logos-bar">
+    <p class="logos-label">Trusted by singles on every platform</p>
+    <div class="logos-row">
+      <span class="brand">Tinder</span>
+      <span class="brand">Bumble</span>
+      <span class="brand">Hinge</span>
+      <span class="brand">OkCupid</span>
+      <span class="brand">Coffee Meets Bagel</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MEET RIZZABLE ═══ -->
+<div class="dark-section" id="how">
+  <div class="meet-section">
+    <div class="meet-grid">
+      <!-- Left: mockup -->
+      <div>
+        <h2 class="meet-title rv">Meet Rizzable</h2>
+        <div class="app-window rv d1">
+          <div class="app-win-bar">
+            <div class="wd r"></div><div class="wd y"></div><div class="wd g"></div>
+          </div>
+          <div class="app-win-hero">
+            <span class="app-win-hero-label">Your Rizzable Analysis</span>
+          </div>
+          <div class="app-win-body">
+            <div class="app-row">
+              <div class="app-av av1"></div>
+              <div class="app-lines">
+                <div class="app-line" style="width:90%"></div>
+                <div class="app-line" style="width:55%"></div>
+              </div>
+              <div class="app-badge hot">8.4/10</div>
+            </div>
+            <div class="app-row">
+              <div class="app-av av2"></div>
+              <div class="app-lines">
+                <div class="app-line" style="width:75%"></div>
+                <div class="app-line" style="width:45%"></div>
+              </div>
+              <div class="app-badge">Bio ✓</div>
+            </div>
+            <div class="app-row">
+              <div class="app-av av3"></div>
+              <div class="app-lines">
+                <div class="app-line" style="width:85%"></div>
+                <div class="app-line" style="width:60%"></div>
+              </div>
+              <div class="app-badge">🔥 #1 Pick</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: steps -->
+      <div class="steps-col" id="stepsCol">
+        <div class="step-item rv" data-idx="0">
+          <h3>Start with your profile</h3>
+          <p>Upload photos, paste your bio, or drop in screenshots from any dating app. The more you share, the sharper the analysis.</p>
+        </div>
+        <div class="step-item dim rv d1" data-idx="1">
+          <h3>Watch it come to life</h3>
+          <p>Rizzable scores each photo, grades your bio, rates your overall attractiveness, and identifies exactly what's holding you back — in real time.</p>
+        </div>
+        <div class="step-item dim rv d2" data-idx="2">
+          <h3>Refine and ship it</h3>
+          <p>Get your ideal photo order, a rewritten bio, and personalized opening lines — ready to copy-paste and go live in seconds.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FEATURES ═══ -->
+<div class="dark-section" id="features">
+  <div class="features-wrap">
+    <h2 class="sec-title rv">Everything your profile <em>is missing</em></h2>
+
+    <div class="feat-grid">
+
+      <div class="feat-card rv">
+        <span class="feat-icon">😍</span>
+        <h3>Looks Rating out of 10</h3>
+        <p>Honest attractiveness score with specific tips on angles, lighting, and grooming that actually move the needle.</p>
+        <div class="feat-bars">
+          <div class="fbar-row">
+            <span class="fbar-lbl">Attractiveness</span>
+            <div class="fbar-track"><div class="fbar-fill" data-w="84" style="width:0%"></div></div>
+            <span class="fbar-val">8.4</span>
+          </div>
+          <div class="fbar-row">
+            <span class="fbar-lbl">Photo quality</span>
+            <div class="fbar-track"><div class="fbar-fill" data-w="79" style="width:0%"></div></div>
+            <span class="fbar-val">7.9</span>
+          </div>
+          <div class="fbar-row">
+            <span class="fbar-lbl">Vibe / energy</span>
+            <div class="fbar-track"><div class="fbar-fill" data-w="91" style="width:0%"></div></div>
+            <span class="fbar-val">9.1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="feat-card rv d1">
+        <span class="feat-icon">🔀</span>
+        <h3>Ideal Photo Order</h3>
+        <p>Photo #1 determines everything. We find the sequence that maximises first impressions based on real swipe psychology.</p>
+        <div class="feat-photos">
+          <div class="feat-photo fp1"><div class="feat-photo-lbl">★ #1</div></div>
+          <div class="feat-photo fp2"><div class="feat-photo-lbl">#2</div></div>
+          <div class="feat-photo fp3"><div class="feat-photo-lbl">#3</div></div>
+        </div>
+      </div>
+
+      <div class="feat-card rv d2">
+        <span class="feat-icon">💬</span>
+        <h3>Message Coach</h3>
+        <p>Paste any conversation. Get 3 replies — playful, direct, deep — all crafted to move things toward a real date.</p>
+        <div class="feat-msgs">
+          <div class="fmsg in">omg i love hiking too 😊</div>
+          <div class="fmsg out">
+            <span class="fmsg-tag">✦ Rizzable</span>
+            "Okay I need your best trail secret. I'll trade you mine 👀"
+          </div>
+        </div>
+      </div>
+
+      <div class="feat-card rv">
+        <span class="feat-icon">✍️</span>
+        <h3>Personalized Bio Writing</h3>
+        <p>A bio that sounds like you — but magnetic. Written for your personality and tailored to the platform you're using.</p>
+      </div>
+
+      <div class="feat-card rv d1">
+        <span class="feat-icon">📷</span>
+        <h3>Photo Shoot Ideas</h3>
+        <p>Don't have great photos yet? Get specific scenarios, outfits, locations, and angles designed to elevate your gallery.</p>
+      </div>
+
+      <div class="feat-card rv d2">
+        <span class="feat-icon">🎯</span>
+        <h3>Platform-Specific Strategy</h3>
+        <p>Hinge, Tinder, and Bumble all require different approaches. We tailor every piece of advice to exactly where you are.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CTA WITH GRADIENT ═══ -->
+<section class="cta-section">
+	<div class="cta-blob blob-a"></div>
+ <div class="cta-blob blob-b"></div>
+ <div class="cta-blob blob-c"></div>
+  <div class="cta-top-fade"></div>
+  <div class="cta-noise"></div>
+
+  <div class="cta-inner">
+    <p class="cta-label">No-code dating coach</p>
+    <h2 class="cta-title">Ready to get more dates?</h2>
+
+    <div class="prompt-box">
+      <textarea
+        class="prompt-ta"
+        placeholder="Ask Rizzable to create a profile for..."
+        rows="3"
+      ></textarea>
+      <div class="prompt-bar">
+        <div class="prompt-left">
+          <button class="pib">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </button>
+          <button class="pib">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+        </div>
+        <div class="prompt-right">
+          <button class="plan-btn">Plan</button>
+          <button class="pib">
+            <svg width="11" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+          </button>
+          <button class="send-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<div class="footer-wrap dark-section">
+
+  <div class="footer-box">
+    <div class="footer-grid">
+      <div class="footer-logo">
+        <a href="#" class="nav-logo"><div class="nav-logo-icon">💘</div> Rizzable</a>
+      </div>
+      <div class="fc">
+        <h5>Product</h5>
+        <ul>
+          <li><a href="#">Photo Analysis</a></li>
+          <li><a href="#">Bio Writer</a></li>
+          <li><a href="#">Message Coach</a></li>
+          <li><a href="#">Looks Rating</a></li>
+          <li><a href="#">Shoot Ideas</a></li>
+          <li><a href="#">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h5>Resources</h5>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Success Stories</a></li>
+          <li><a href="#">Dating Guides</a></li>
+          <li><a href="#">Support</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Partnerships</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="#">Privacy policy</a></li>
+          <li><a href="#">Terms of service</a></li>
+          <li><a href="#">Cookie settings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>🌐 EN</span>
+      <span>© 2026 Rizzable. All rights reserved.</span>
+    </div>
+  </div>
+</div>
+
+<script>
+/* NAV scroll */
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').style.background =
+    scrollY > 10 ? 'rgba(13,13,18,0.94)' : 'rgba(13,13,18,0.7)';
+}, {passive:true});
+
+/* Chips */
+document.querySelectorAll('.chip').forEach(c => {
+  c.addEventListener('click', () => {
+    const ta = document.getElementById('heroTA');
+    ta.value = c.dataset.t;
+    ta.focus();
+    document.getElementById('heroBox').style.borderColor = 'rgba(255,255,255,0.22)';
+  });
+});
+
+/* Scroll reveal */
+const rvObs = new IntersectionObserver(es => {
+  es.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); });
+}, {threshold:0.1});
+document.querySelectorAll('.rv').forEach(el => rvObs.observe(el));
+
+/* Score bars */
+const bObs = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.querySelectorAll('.fbar-fill[data-w]').forEach(b => {
+        setTimeout(() => b.style.width = b.dataset.w + '%', 100);
+      });
+      bObs.unobserve(e.target);
+    }
+  });
+}, {threshold:0.4});
+document.querySelectorAll('.feat-card').forEach(c => bObs.observe(c));
+
+/* Steps cycle */
+const steps = document.querySelectorAll('.step-item');
+let si = 0;
+function cycleStep(n) {
+  steps.forEach((s,i) => s.classList.toggle('dim', i !== n));
+  si = n;
+}
+steps.forEach((s,i) => {
+  s.addEventListener('mouseenter', () => cycleStep(i));
+});
+document.getElementById('stepsCol')?.addEventListener('mouseleave', () => cycleStep(0));
+setInterval(() => cycleStep((si+1) % steps.length), 2600);
+</script>
+</body>
+</html>
